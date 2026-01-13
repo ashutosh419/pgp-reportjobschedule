@@ -1,0 +1,51 @@
+<mvc:View controllerName="reportjobschedule.controller.List"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns="sap.f"
+    xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+    xmlns:m="sap.m">
+    <DynamicPage id="dynamicPage" fitContent="true">
+        <header>
+            <DynamicPageHeader>
+                <smartFilterBar:SmartFilterBar xmlns:smartFilterBar="sap.ui.comp.smartfilterbar"
+                    xmlns:core="sap.ui.core" id="smartFilterBar" entitySet="ET_JobSet" persistencyKey="SmartFilter_ET_Header" useDateRangeType="false">
+                    <smartFilterBar:controlConfiguration>
+                        <smartFilterBar:ControlConfiguration key="SrNo" index="0" visibleInAdvancedArea="true"/>
+                    </smartFilterBar:controlConfiguration>
+                    <smartFilterBar:controlConfiguration>
+                        <smartFilterBar:ControlConfiguration key="ProjName" index="1" visibleInAdvancedArea="true"/>
+                    </smartFilterBar:controlConfiguration>
+                    <smartFilterBar:controlConfiguration>
+                        <smartFilterBar:ControlConfiguration key="SrStatus" index="2" visibleInAdvancedArea="true">
+                            <smartFilterBar:customControl>
+                                <m:Select app:hasValue="true">
+                                    <core:Item key="" text=""/>
+                                    <core:Item key="PENDING" text="PENDING"/>
+                                    <core:Item key="REJECTED" text="REJECTED"/>
+                                    <core:Item key="COMPLETED" text="COMPLETED"/>
+                                </m:Select>
+                            </smartFilterBar:customControl>
+                        </smartFilterBar:ControlConfiguration>
+                    </smartFilterBar:controlConfiguration>
+                    <smartFilterBar:controlConfiguration>
+                        <smartFilterBar:ControlConfiguration key="SrDate" index="3" visibleInAdvancedArea="true" controlType="date" conditionType="{
+                        module: 'sap.ui.comp.config.condition.DateRangeType'
+                    }" />
+                    </smartFilterBar:controlConfiguration>
+
+                </smartFilterBar:SmartFilterBar>
+            </DynamicPageHeader>
+        </header>
+        <content>
+            <smartTable:SmartTable id="LineItemSmartTable" entitySet="ET_JobSet" smartFilterId="smartFilterBar" tableType="ResponsiveTable" demandPopin="false" class="sapUiResponsiveContentPadding" showDetailsButton="false" useTablePersonalisation="true" header="Service Requests" showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true" enableAutoColumnWidth="true" beforeRebindTable="onBeforeRebindTable" showFullScreenButton="true" initiallyVisibleFields="SrNo,ProjName,SrStatus,JobName,Requestor,PendingWith,SrDate,SrTime,SrCrby">
+                <smartTable:layoutData>
+                    <m:FlexItemData growFactor="1" baseSize="0%"/>
+                </smartTable:layoutData>
+                <m:Table sticky="ColumnHeaders">
+                </m:Table>
+            </smartTable:SmartTable>
+        </content>
+    </DynamicPage>
+</mvc:View>

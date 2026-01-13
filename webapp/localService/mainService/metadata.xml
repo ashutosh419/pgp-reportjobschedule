@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="https://s4dev.pgpfirst.com:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://s4dev.pgpfirst.com:443/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CORE',Version='0001',SAP__Origin='LOCAL')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZINTM_APPS_REPORT_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="ET_Connection" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrNo"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="SR No."/>
+                <Property Name="SrType" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="Application Type"/>
+                <Property Name="ProjName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Project/CR/Incident"/>
+                <Property Name="Requestor" Type="Edm.String" MaxLength="80" sap:unicode="false" sap:label="Requestor"/>
+                <Property Name="Environment" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:label="Environment"/>
+                <Property Name="Summary" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Summary"/>
+                <Property Name="SrDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="SR Creation Date"/>
+                <Property Name="SrTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="SR Creation Time"/>
+                <Property Name="SrCrby" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Requestor ID"/>
+                <Property Name="SrFromDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Sr From Date"/>
+                <Property Name="SrFromTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="From Time"/>
+                <Property Name="SrTillDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="To Date"/>
+                <Property Name="SrToTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="To Time"/>
+                <Property Name="Justification" Type="Edm.String" sap:unicode="false" sap:label="Justification"/>
+                <Property Name="SrRemarks" Type="Edm.String" sap:unicode="false" sap:label="SR Remarks"/>
+                <Property Name="SrStatus" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Status"/>
+                <Property Name="PendingWith" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Pending With"/>
+                <Property Name="Approver1" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver1"/>
+                <Property Name="Apr1Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver1 Date"/>
+                <Property Name="Apr1Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver1 Action"/>
+                <Property Name="Apr1Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver1 remarks"/>
+                <Property Name="Approver2" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver2"/>
+                <Property Name="Apr2Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver2 Date"/>
+                <Property Name="Apr2Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver2 Action"/>
+                <Property Name="Apr2Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver2 remarks"/>
+                <Property Name="Approver3" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver3"/>
+                <Property Name="Apr3Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver3 Date"/>
+                <Property Name="Apr3Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver3 Action"/>
+                <Property Name="Apr3Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver3 remarks"/>
+                <Property Name="ApprFlag" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Approver Flag"/>
+            </EntityType>
+            <EntityType Name="ET_CL_Open" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrNo"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="SR No."/>
+                <Property Name="SrType" Type="Edm.String" MaxLength="30" sap:unicode="false" sap:label="Application Type"/>
+                <Property Name="ProjName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Project/CR/Incident"/>
+                <Property Name="Requestor" Type="Edm.String" MaxLength="80" sap:unicode="false" sap:label="Requestor"/>
+                <Property Name="Environment" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:label="Environment"/>
+                <Property Name="Summary" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Summary"/>
+                <Property Name="SrDate" Type="Edm.DateTime" Precision="7" sap:display-format="Date" sap:unicode="false" sap:label="SR Creation Date"/>
+                <Property Name="SrTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="SR Creation Time"/>
+                <Property Name="SrCrby" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Requestor ID"/>
+                <Property Name="SrFromDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="From Date"/>
+                <Property Name="SrFromTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="From Time"/>
+                <Property Name="SrTillDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="To Date"/>
+                <Property Name="SrToTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="To Time"/>
+                <Property Name="Justification" Type="Edm.String" sap:unicode="false" sap:label="Justification"/>
+                <Property Name="SrRemarks" Type="Edm.String" sap:unicode="false" sap:label="SR Remarks"/>
+                <Property Name="SrStatus" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Status"/>
+                <Property Name="PendingWith" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Pending With"/>
+                <Property Name="Approver1" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver1"/>
+                <Property Name="Apr1Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver1 Date"/>
+                <Property Name="Apr1Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver1 Action"/>
+                <Property Name="Apr1Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver1 remarks"/>
+                <Property Name="Approver2" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver2"/>
+                <Property Name="Apr2Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver2 Date"/>
+                <Property Name="Apr2Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver2 Action"/>
+                <Property Name="Apr2Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver2 remarks"/>
+                <Property Name="Approver3" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver3"/>
+                <Property Name="Apr3Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver3 Date"/>
+                <Property Name="Apr3Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver3 Action"/>
+                <Property Name="Apr3Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver3 remarks"/>
+                <Property Name="Approver4" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver4"/>
+                <Property Name="Apr4Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver4 Date"/>
+                <Property Name="Apr4Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver4 Action"/>
+                <Property Name="Apr4Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver4 remarks"/>
+                <Property Name="Approver5" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver5"/>
+                <Property Name="Apr5Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver5 Date"/>
+                <Property Name="Apr5Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver5 Action"/>
+                <Property Name="Apr5Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver5 remarks"/>
+                <Property Name="ExtFlag" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Extension Flag"/>
+                <Property Name="ApprFlag" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Approver Flag"/>
+            </EntityType>
+            <EntityType Name="ET_Job" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrNo"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="SR No."/>
+                <Property Name="ProjName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Project/CR/Incident"/>
+                <Property Name="Requestor" Type="Edm.String" MaxLength="80" sap:unicode="false" sap:label="Requestor"/>
+                <Property Name="Environment" Type="Edm.String" MaxLength="5" sap:unicode="false" sap:label="Environment"/>
+                <Property Name="SrDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="SR Creation Date"/>
+                <Property Name="SrTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="SR Creation Time"/>
+                <Property Name="SrRemarks" Type="Edm.String" sap:unicode="false" sap:label="SR Remarks"/>
+                <Property Name="SrStatus" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Status"/>
+                <Property Name="SrCrby" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Created by ID"/>
+                <Property Name="JobName" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Job Name"/>
+                <Property Name="JobFreq" Type="Edm.String" MaxLength="50" sap:unicode="false" sap:label="Job Frequency"/>
+                <Property Name="JobDesc" Type="Edm.String" sap:unicode="false" sap:label="Job Description"/>
+                <Property Name="JobDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Job from Date"/>
+                <Property Name="JobTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="Job from Time"/>
+                <Property Name="PendingWith" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Pending With"/>
+                <Property Name="Approver1" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver1"/>
+                <Property Name="Apr1Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver1 Date"/>
+                <Property Name="Apr1Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver1 Action"/>
+                <Property Name="Apr1Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver1 remarks"/>
+                <Property Name="Approver2" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver2"/>
+                <Property Name="Apr2Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver2 Date"/>
+                <Property Name="Apr2Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver2 Action"/>
+                <Property Name="Apr2Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver2 remarks"/>
+                <Property Name="Approver3" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="Approver3"/>
+                <Property Name="Apr3Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Approver3 Date"/>
+                <Property Name="Apr3Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver3 Action"/>
+                <Property Name="Apr3Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approver3 remarks"/>
+                <Property Name="ApprFlag" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Approver Flag"/>
+            </EntityType>
+            <EntityType Name="ET_TR" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrNo"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="SR No."/>
+                <Property Name="ProjName" Type="Edm.String" MaxLength="40" sap:unicode="false" sap:label="Project/CR/Incident"/>
+                <Property Name="GlobalImpt" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Global Impact"/>
+                <Property Name="ImpactDesc" Type="Edm.String" sap:unicode="false" sap:label="Global impact desc"/>
+                <Property Name="TrMType" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="TR Movement Type"/>
+                <Property Name="SrRemarks" Type="Edm.String" sap:unicode="false" sap:label="SR Remarks"/>
+                <Property Name="SrStatus" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Status"/>
+                <Property Name="SrDate" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="SR Creation Date"/>
+                <Property Name="SrTime" Type="Edm.String" MaxLength="8" sap:unicode="false" sap:label="SR Creation Time"/>
+                <Property Name="SrCrby" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name"/>
+                <Property Name="PendingWith" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name"/>
+                <Property Name="Trkorr" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="Request/Task"/>
+                <Property Name="SerialNo" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="TR Type"/>
+                <Property Name="TrType" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="TR Type"/>
+                <Property Name="TrDescription" Type="Edm.String" sap:unicode="false" sap:label="TR Description"/>
+                <Property Name="TrStatus" Type="Edm.String" MaxLength="20" sap:unicode="false" sap:label="TR Status"/>
+                <Property Name="TrRc" Type="Edm.String" MaxLength="4" sap:unicode="false" sap:label="Return code"/>
+                <Property Name="TrSyst" Type="Edm.String" MaxLength="3" sap:unicode="false" sap:label="TR system"/>
+                <Property Name="Approver1" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name"/>
+                <Property Name="Apr1Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date"/>
+                <Property Name="Apr1Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver Action"/>
+                <Property Name="Apr1Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approvr remarks"/>
+                <Property Name="Approver2" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name"/>
+                <Property Name="Apr2Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date"/>
+                <Property Name="Apr2Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver Action"/>
+                <Property Name="Apr2Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approvr remarks"/>
+                <Property Name="Approver3" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name"/>
+                <Property Name="Apr3Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date"/>
+                <Property Name="Apr3Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver Action"/>
+                <Property Name="Apr3Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approvr remarks"/>
+                <Property Name="Approver4" Type="Edm.String" MaxLength="12" sap:unicode="false" sap:label="User Name"/>
+                <Property Name="Apr4Date" Type="Edm.DateTime" Precision="7" sap:unicode="false" sap:label="Date"/>
+                <Property Name="Apr4Action" Type="Edm.String" MaxLength="15" sap:unicode="false" sap:label="Approver Action"/>
+                <Property Name="Apr4Remarks" Type="Edm.String" sap:unicode="false" sap:label="Approvr remarks"/>
+                <Property Name="ApprFlag" Type="Edm.String" MaxLength="1" sap:unicode="false" sap:label="Approver Flag"/>
+            </EntityType>
+            <EntityType Name="ET_ProjCO" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ProjName"/>
+                </Key>
+                <Property Name="ProjName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Project Name"/>
+            </EntityType>
+            <EntityType Name="ET_SrNoCo" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrNo"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="SR no."/>
+            </EntityType>
+            <EntityType Name="ET_SrStatusCO" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrStatus"/>
+                </Key>
+                <Property Name="SrStatus" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="SR Status"/>
+            </EntityType>
+            <EntityType Name="ET_SrNoCN" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrNo"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="SR no."/>
+            </EntityType>
+            <EntityType Name="ET_ProjCN" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ProjName"/>
+                </Key>
+                <Property Name="ProjName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Project Name"/>
+            </EntityType>
+            <EntityType Name="ET_SrStatusCN" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrStatus"/>
+                </Key>
+                <Property Name="SrStatus" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="SR Status"/>
+            </EntityType>
+            <EntityType Name="ET_SrNoJB" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrNo"/>
+                </Key>
+                <Property Name="SrNo" Type="Edm.String" Nullable="false" MaxLength="12" sap:unicode="false" sap:label="SR no."/>
+            </EntityType>
+            <EntityType Name="ET_SrStatusJB" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SrStatus"/>
+                </Key>
+                <Property Name="SrStatus" Type="Edm.String" Nullable="false" MaxLength="20" sap:unicode="false" sap:label="SR Status"/>
+            </EntityType>
+            <EntityType Name="ET_ProjJB" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="ProjName"/>
+                </Key>
+                <Property Name="ProjName" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Project Name"/>
+            </EntityType>
+            <EntityContainer Name="ZINTM_APPS_REPORT_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="ET_ConnectionSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_Connection" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_CL_OpenSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_CL_Open" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_JobSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_Job" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_TRSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_TR" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_ProjCOSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_ProjCO" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_SrNoCoSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_SrNoCo" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_SrStatusCOSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_SrStatusCO" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_SrNoCNSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_SrNoCN" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_ProjCNSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_ProjCN" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_SrStatusCNSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_SrStatusCN" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_SrNoJBSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_SrNoJB" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_SrStatusJBSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_SrStatusJB" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="ET_ProjJBSet" EntityType="ZINTM_APPS_REPORT_SRV.ET_ProjJB" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:addressable="false" sap:content-version="1"/>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_CL_Open/SrNo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for SR No."/>
+                        <PropertyValue Property="CollectionPath" String="ET_SrNoCoSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SrNo"/>
+                                    <PropertyValue Property="ValueListProperty" String="SrNo"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_CL_Open/ProjName" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for Project Name"/>
+                        <PropertyValue Property="CollectionPath" String="ET_ProjCOSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ProjName"/>
+                                    <PropertyValue Property="ValueListProperty" String="ProjName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_CL_Open/SrStatus" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for Status"/>
+                        <PropertyValue Property="CollectionPath" String="ET_SrStatusCOSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SrStatus"/>
+                                    <PropertyValue Property="ValueListProperty" String="SrStatus"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_Connection/SrNo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for SR No."/>
+                        <PropertyValue Property="CollectionPath" String="ET_SrNoCNSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SrNo"/>
+                                    <PropertyValue Property="ValueListProperty" String="SrNo"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_Connection/ProjName" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for Project Name"/>
+                        <PropertyValue Property="CollectionPath" String="ET_ProjCNSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ProjName"/>
+                                    <PropertyValue Property="ValueListProperty" String="ProjName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_Connection/SrStatus" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for Status"/>
+                        <PropertyValue Property="CollectionPath" String="ET_SrStatusCNSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SrStatus"/>
+                                    <PropertyValue Property="ValueListProperty" String="SrStatus"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_Job/SrNo" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for SR No."/>
+                        <PropertyValue Property="CollectionPath" String="ET_SrNoJBSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SrNo"/>
+                                    <PropertyValue Property="ValueListProperty" String="SrNo"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_Job/ProjName" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for Project Name"/>
+                        <PropertyValue Property="CollectionPath" String="ET_ProjJBSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="ProjName"/>
+                                    <PropertyValue Property="ValueListProperty" String="ProjName"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="ZINTM_APPS_REPORT_SRV.ET_Job/SrStatus" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="com.sap.vocabularies.Common.v1.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Search Help for Status"/>
+                        <PropertyValue Property="CollectionPath" String="ET_SrStatusJBSet"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="com.sap.vocabularies.Common.v1.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="SrStatus"/>
+                                    <PropertyValue Property="ValueListProperty" String="SrStatus"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <atom:link rel="self" href="https://s4dev.pgpfirst.com:443/sap/opu/odata/sap/ZINTM_APPS_REPORT_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://s4dev.pgpfirst.com:443/sap/opu/odata/sap/ZINTM_APPS_REPORT_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

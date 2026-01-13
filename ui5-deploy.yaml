@@ -1,0 +1,23 @@
+specVersion: "4.0"
+metadata:
+  name: reportjobschedule
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: PGP_DEV_200
+          url: http://s4dev.pgpfirst.com:443
+          client: "200"
+        app:
+          name: ZINTMBSP_BG_RPT
+          package: ZMM
+          transport: GSDK991073
+        exclude:
+          - /test/
