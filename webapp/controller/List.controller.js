@@ -15,27 +15,33 @@ sap.ui.define(
 
         let oSmartTable = oEvent.getSource();
         let oSmartFilterBar = this.byId(oSmartTable.getSmartFilterId());
-        if (oSmartFilterBar instanceof SmartFilterBar) {
-          let oCustomControl2 = oSmartFilterBar.getControlByKey("SrStatus");
-          if (oCustomControl2 instanceof Select) {
-            switch (oCustomControl2.getSelectedKey()) {
-              case "PENDING":
-                oBindingParams.filters.push(
-                  new Filter("SrStatus", "EQ", "PENDING")
-                );
-                break;
-              case "REJECTED":
-                oBindingParams.filters.push(
-                  new Filter("SrStatus", "EQ", "REJECTED")
-                );
-                break;
-              case "COMPLETED":
-                oBindingParams.filters.push(
-                  new Filter("SrStatus", "EQ", "COMPLETED")
-                );
-                break;
-              default:
-                break;
+
+        if (
+          oSmartFilterBar instanceof sap.ui.comp.smartfilterbar.SmartFilterBar
+        ) {
+          // --- 1. Existing Status Filter Logic ---
+          let oStatusControl = oSmartFilterBar.getControlByKey("SrStatus");
+          if (oStatusControl instanceof sap.m.Select) {
+            let sStatusKey = oStatusControl.getSelectedKey();
+            if (sStatusKey && sStatusKey !== "ALL") {
+              oBindingParams.filters.push(
+                new sap.ui.model.Filter("SrStatus", "EQ", sStatusKey)
+              );
+            }
+          }
+
+          // --- 2. NEW: My Completed Actions Logic (ApprFlag) ---
+          let oApprFlagControl = oSmartFilterBar.getControlByKey("ApprFlag");
+          if (oApprFlagControl instanceof sap.m.Select) {
+            let sApprKey = oApprFlagControl.getSelectedKey();
+
+            if (sApprKey === "X") {
+              // We filter the ET_HeaderSet based on a flag the backend understands,
+              // OR we filter by current user if the property is available.
+              // Assuming 'ApprFlag' is a functional property handled by the OData service:
+              oBindingParams.filters.push(
+                new sap.ui.model.Filter("ApprFlag", "EQ", "X")
+              );
             }
           }
         }

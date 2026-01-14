@@ -34,7 +34,16 @@
                         module: 'sap.ui.comp.config.condition.DateRangeType'
                     }" />
                     </smartFilterBar:controlConfiguration>
-
+                    <smartFilterBar:controlConfiguration>
+                        <smartFilterBar:ControlConfiguration key="ApprFlag" index="4" visibleInAdvancedArea="true">
+                            <smartFilterBar:customControl>
+                                <m:Select app:hasValue="true">
+                                    <core:Item key="" text="All Requests"/>
+                                    <core:Item key="X" text="My Completed Actions"/>
+                                </m:Select>
+                            </smartFilterBar:customControl>
+                        </smartFilterBar:ControlConfiguration>
+                    </smartFilterBar:controlConfiguration>
                 </smartFilterBar:SmartFilterBar>
             </DynamicPageHeader>
         </header>
