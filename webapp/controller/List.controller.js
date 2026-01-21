@@ -25,7 +25,7 @@ sap.ui.define(
             let sStatusKey = oStatusControl.getSelectedKey();
             if (sStatusKey && sStatusKey !== "ALL") {
               oBindingParams.filters.push(
-                new sap.ui.model.Filter("SrStatus", "EQ", sStatusKey)
+                new sap.ui.model.Filter("SrStatus", "EQ", sStatusKey),
               );
             }
           }
@@ -40,12 +40,28 @@ sap.ui.define(
               // OR we filter by current user if the property is available.
               // Assuming 'ApprFlag' is a functional property handled by the OData service:
               oBindingParams.filters.push(
-                new sap.ui.model.Filter("ApprFlag", "EQ", "X")
+                new sap.ui.model.Filter("ApprFlag", "EQ", "X"),
               );
             }
           }
         }
       },
+      onSmartTableBeforeExport: function (oEvent) {
+        // 1. Create a timestamp (Format: YYYYMMDD_HHMMSS)
+        var oDate = new Date();
+        var sTimestamp =
+          oDate.getFullYear().toString() +
+          (oDate.getMonth() + 1).toString().padStart(2, "0") +
+          oDate.getDate().toString().padStart(2, "0") +
+          "_" +
+          oDate.getHours().toString().padStart(2, "0") +
+          oDate.getMinutes().toString().padStart(2, "0") +
+          oDate.getSeconds().toString().padStart(2, "0");
+
+        // 2. Set the file name with the timestamp
+        var oExportSettings = oEvent.getParameter("exportSettings");
+        oExportSettings.fileName = "SRReport_JobSchedule_" + sTimestamp;
+      },
     });
-  }
+  },
 );

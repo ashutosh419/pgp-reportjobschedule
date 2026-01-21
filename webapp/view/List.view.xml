@@ -48,7 +48,7 @@
             </DynamicPageHeader>
         </header>
         <content>
-            <smartTable:SmartTable id="LineItemSmartTable" entitySet="ET_JobSet" smartFilterId="smartFilterBar" tableType="ResponsiveTable" demandPopin="false" class="sapUiResponsiveContentPadding" showDetailsButton="false" useTablePersonalisation="true" header="Service Requests" showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true" enableAutoColumnWidth="true" beforeRebindTable="onBeforeRebindTable" showFullScreenButton="true" initiallyVisibleFields="SrNo,ProjName,SrStatus,JobName,Requestor,PendingWith,SrDate,SrTime,SrCrby">
+            <smartTable:SmartTable id="LineItemSmartTable" beforeExport="onSmartTableBeforeExport" entitySet="ET_JobSet" smartFilterId="smartFilterBar" tableType="ResponsiveTable" demandPopin="false" class="sapUiResponsiveContentPadding" showDetailsButton="false" useTablePersonalisation="true" header="Service Requests" showRowCount="true" persistencyKey="SmartTableAnalytical_Explored" enableAutoBinding="true" enableAutoColumnWidth="true" beforeRebindTable="onBeforeRebindTable" showFullScreenButton="true" initiallyVisibleFields="SrNo,ProjName,SrStatus,JobName,Requestor,PendingWith,SrDate,SrTime,SrCrby">
                 <smartTable:layoutData>
                     <m:FlexItemData growFactor="1" baseSize="0%"/>
                 </smartTable:layoutData>

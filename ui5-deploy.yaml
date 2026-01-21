@@ -18,6 +18,6 @@ builder:
         app:
           name: ZINTMBSP_BG_RPT
           package: ZMM
-          transport: GSDK991073
+          transport: GSDK991252
         exclude:
           - /test/
