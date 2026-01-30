@@ -52,7 +52,7 @@
                 <smartTable:layoutData>
                     <m:FlexItemData growFactor="1" baseSize="0%"/>
                 </smartTable:layoutData>
-                <m:Table sticky="ColumnHeaders">
+                <m:Table sticky="ColumnHeaders" growing="true" growingScrollToLoad="true">
                 </m:Table>
             </smartTable:SmartTable>
         </content>
